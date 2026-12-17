@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CareerPath - Your future, mapped.</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- TOP BAR -->
+    <header>
+      <div class="nav wrap">
+        <!-- logo -->
+        <a class="brand" href="#home">
+          <span class="logo">↗</span>Career<span>Path</span
+          ><small> / STUDENT EDITION</small>
+        </a>
+
+        <!-- menu links -->
+        <nav>
+          <a href="#home">Overview</a>
+          <a href="#builder">Build roadmap</a>
+          <a href="#roadmap">My roadmap</a>
+        </nav>
+
+        <button class="outline" id="reset">Reset progress</button>
+      </div>
+    </header>
+
+    <!-- MAIN PART OF THE PAGE -->
+    <main class="wrap" id="home">
+      <!-- hero section (big banner at the top) -->
+      <section class="hero">
+        <div>
+          <div class="eyebrow">
+            <span class="dot"></span> YOUR NEXT CHAPTER STARTS HERE
+          </div>
+
+          <h1>
+            Big goals.<br />
+            <em>Small, clear steps.</em>
+          </h1>
+
+          <p>
+            Discover what to learn, identify your skill gaps, and build a career
+            roadmap that fits your pace.
+          </p>
+
+          <a class="primary" href="#builder">Build my roadmap <span>↗</span></a>
+        </div>
+
+        <!-- picture on the right side -->
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit o1"></div>
+          <div class="orbit o2"></div>
+
+          <svg viewBox="0 0 390 240" width="100%" height="100%">
+            <!-- dotted path -->
+            <path
+              d="M45 198 C90 198 75 136 135 136 S200 177 235 99 S290 50 345 43"
+              fill="none"
+              stroke="#8b9f90"
+              stroke-width="2"
+              stroke-dasharray="6 7"
+            />
+
+            <!-- three boxes -->
+            <g fill="#f9f8f3" stroke="#c4d0c3" stroke-width="1.5">
+              <rect x="16" y="170" width="104" height="55" rx="12" />
+              <rect x="115" y="105" width="121" height="57" rx="12" />
+              <rect x="254" y="18" width="116" height="57" rx="12" />
+            </g>
+
+            <!-- small text in the boxes -->
+            <g font-family="Arial,sans-serif" font-size="10" fill="#466452">
+              <text x="30" y="188">01 / START</text>
+              <text x="130" y="123">02 / LEARN</text>
+              <text x="269" y="36">03 / GROW</text>
+            </g>
+
+            <!-- big text in the boxes -->
+            <g
+              font-family="Arial,sans-serif"
+              font-weight="bold"
+              font-size="14"
+              fill="#203a2b"
+            >
+              <text x="30" y="208">Your skills</text>
+              <text x="130" y="144">New abilities</text>
+              <text x="269" y="57">Your career</text>
+            </g>
+
+            <!-- dots on the path -->
+            <circle
+              cx="233"
+              cy="101"
+              r="7"
+              fill="#d7ea9c"
+              stroke="#47684e"
+              stroke-width="2"
+            />
+            <circle cx="345" cy="43" r="5" fill="#47684e" />
+          </svg>
+
+          <div class="art-label">A LITTLE BETTER EVERY DAY</div>
+        </div>
+      </section>
+
+      <!-- BUILDER SECTION (choose career, skills and pace) -->
+      <section class="section" id="builder">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 / PERSONALIZE</div>
+            <h2>Make it yours.</h2>
+            <p>Choose a career goal and tell us what you already know.</p>
+          </div>
+          <span class="pill">No sign-up required</span>
+        </div>
+
+        <div class="builder-grid">
+          <!-- left box: career and skills -->
+          <article class="panel">
+            <div class="step">
+              <span>1</span>
+              <div>
+                <h3>Choose your career</h3>
+                <p>Select the path you're interested in.</p>
+              </div>
+            </div>
+
+            <!-- javascript puts the career buttons here -->
+            <div class="career-grid" id="careers"></div>
+
+            <div class="step second">
+              <span>2</span>
+              <div>
+                <h3>Your current skills</h3>
+                <p>Select all the skills you are comfortable with.</p>
+              </div>
+            </div>
+
+            <!-- javascript puts the skill buttons here -->
+            <div id="skills" class="skills"></div>
+          </article>
+
+          <!-- right box: pace and summary -->
+          <article class="panel side">
+            <div class="step">
+              <span>3</span>
+              <div>
+                <h3>Set your learning pace</h3>
+                <p>How much time can you study each week?</p>
+              </div>
+            </div>
+
+            <div class="pace">
+              <strong id="hoursText">8</strong>
+              <span>hours / week</span>
+            </div>
+
+            <input
+              type="range"
+              id="hours"
+              min="2"
+              max="20"
+              step="1"
+              value="8"
+              aria-label="Study hours per week"
+            />
+
+            <div class="range-label">
+              <span>2h · Relaxed</span>
+              <span>20h · Intensive</span>
+            </div>
+
+            <hr />
+
+            <!-- summary of the choices -->
+            <div class="summary">
+              <div>
+                <span>Selected career</span>
+                <b id="chosenCareer"></b>
+              </div>
+              <div>
+                <span>Skills already known</span>
+                <b id="knownCount"></b>
+              </div>
+              <div>
+                <span>Skills to learn</span>
+                <b id="gapCount"></b>
+              </div>
+              <div>
+                <span>Estimated study time</span>
+                <b id="duration"></b>
+              </div>
+            </div>
+
+            <button class="primary full" id="generate">
+              Generate my roadmap <span>↗</span>
+            </button>
+
+            <p class="note">
+              Your roadmap adapts to your selected skills and weekly study
+              hours. Estimates are approximate.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ROADMAP SECTION -->
+      <section class="section roadmap-section" id="roadmap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 / YOUR LEARNING PLAN</div>
+            <h2 id="roadmapTitle">Your roadmap.</h2>
+            <p id="roadmapSubtitle">
+              A clear sequence of skills, from foundations to portfolio
+              projects.
+            </p>
+          </div>
+          <button class="outline" id="export">↓ Export plan</button>
+        </div>
+
+        <!-- three numbers at the top -->
+        <div class="stats">
+          <article class="panel metric">
+            <span>Overall progress</span>
+            <strong id="percent">0%</strong>
+            <div class="bar">
+              <div id="progressBar"></div>
+            </div>
+          </article>
+
+          <article class="panel metric">
+            <span>Skills mastered</span>
+            <strong id="mastered">0 / 0</strong>
+            <small>Including your existing skills</small>
+          </article>
+
+          <article class="panel metric">
+            <span>Remaining study time</span>
+            <strong id="remaining">0 weeks</strong>
+            <small>Based on your learning pace</small>
+          </article>
+        </div>
+
+        <div class="road-grid">
+          <!-- milestones list -->
+          <article class="panel roadmap-panel">
+            <div class="road-head">
+              <h3>Learning milestones</h3>
+
+              <!-- filter buttons -->
+              <div class="tabs" id="filters">
+                <button data-filter="all" class="active">All</button>
+                <button data-filter="todo">To learn</button>
+                <button data-filter="done">Completed</button>
+              </div>
+            </div>
+
+            <!-- javascript puts the milestones here -->
+            <div id="milestones"></div>
+          </article>
+
+          <!-- skill gap box -->
+          <aside class="panel gap-panel">
+            <div class="eyebrow">YOUR SKILL GAP</div>
+            <h3>What to focus on</h3>
+            <p>
+              Start with the next unfinished milestone and build your knowledge
+              one step at a time.
+            </p>
+
+            <!-- javascript puts the skill gaps here -->
+            <div id="gaps"></div>
+
+            <div class="tip">
+              <span>✦ LEARNING TIP</span>
+              <p>
+                Build a small project after each major topic. Practical
+                experience makes concepts stick.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="wrap">
+      <a class="brand" href="#home">
+        <span class="logo">↗</span>Career<span>Path</span>
+      </a>
+      <span>Made for curious minds. · Final-year project prototype</span>
+      <span>Progress saved on this device.</span>
+    </footer>
+
+    <!-- small message that shows up (toast) -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- javascript file -->
+    <script src="script.js"></script>
+  </body>
+</html>
